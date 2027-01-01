@@ -1,0 +1,149 @@
+{
+  "contestant": "C",
+  "stack": "Rust 1.101.0 + native macOS AppKit via objc2 0.6.5 / objc2-app-kit 0.3.2 / objc2-foundation 0.3.2 (no WebView, no Tauri, no Electron)",
+  "started_at_utc": "2027-01-01T08:30:44Z",
+  "finished_at_utc": "2027-01-01T08:47:56Z",
+  "agent_elapsed_seconds": 1032,
+  "build": {
+    "command": "bash scripts/package.sh",
+    "toolchain": "rustc 1.101.0, cargo 1.101.0",
+    "target": "aarch64-apple-darwin",
+    "profile": "release (opt-level=3, lto=thin, strip=true, panic=abort)",
+    "first_release_build_seconds": 16.98,
+    "first_release_binary_built_at_utc": "2027-01-01T08:38:09Z",
+    "final_package_at_utc": "2027-01-01T08:45:22Z",
+    "incremental_release_build_seconds": 2.37,
+    "compile_errors": {
+      "failed_runs": 2,
+      "errors_first_run": 13,
+      "errors_second_run": 5,
+      "errors_after_fix": 0
+    },
+    "codesign": "ad-hoc, codesign --verify --deep --strict OK"
+  },
+  "tests": {
+    "command": "cargo test --release",
+    "passed": 18,
+    "failed": 0,
+    "ignored": 0,
+    "breakdown": {
+      "logic_storage": 14,
+      "sound": 4
+    },
+    "first_test_compile_seconds": 17.47,
+    "execution_seconds": 0.01,
+    "test_failure_runs": 0,
+    "last_run_at_utc": "2027-01-01T08:46:58Z"
+  },
+  "real_ui_checks": {
+    "tooling": "System Events (AX), собственный Swift AX-хелпер (scripts/ax.swift, AXPress без координат), CGEvent (scripts/click.swift, scripts/key.swift), screencapture -l по своему PID/окну",
+    "verified": [
+      "ввод текста + Enter: задача добавлена, поле очищено, фокус остался в поле, JSON обновлён",
+      "клик по чекбоксу: done false->true и обратно, визуальное зачёркивание и приглушение",
+      "клик по сегменту «Активные»: фильтрация внутри групп, пустые группы скрыты, глобальный счётчик сохранён",
+      "⌘3 и ⌘1: переключение на «Выполненные» и обратно на «Все»",
+      "тумблер «Звуки» кликом: sound_enabled true->false->true в JSON",
+      "создание проекта через «+ Проект» -> NSAlert -> «Создать»: проект сохранён",
+      "назначение проекта через меню чипа: задача перенесена p-work -> p-home (изолированное хранилище)",
+      "удаление корзиной: задача удалена, JSON обновлён (изолированное хранилище)",
+      "перезапуск: данные восстановлены из JSON",
+      "ресайз окна 720x752 -> 960x984: раскладка пересчитана без наложений",
+      "пустое состояние через DELA_DATA_DIR: иллюстрация и подсказки",
+      "AX-дерево: AXTextField, AXButton(+), AXRadioGroup(3), AXButton(+ Проект), AXCheckBox(Звуки), AXScrollArea"
+    ]
+  },
+  "app": {
+    "bundle": "dist/Дела.app",
+    "bundle_id": "local.borba.c",
+    "bundle_bytes": 1906573,
+    "bundle_mib": 1.82,
+    "executable_bytes": 612288,
+    "icon_bytes": 1224756,
+    "sounds_bytes": 65002,
+    "min_macos": "13.0",
+    "arch": "arm64",
+    "source_loc_total": 2199,
+    "source_loc": {
+      "src/main.rs": 11,
+      "src/logic.rs": 671,
+      "src/sound.rs": 156,
+      "src/ui.rs": 1361
+    },
+    "screenshots": [
+      "artifacts/01-main.png",
+      "artifacts/02-empty.png",
+      "artifacts/03-filter-active.png"
+    ],
+    "artifacts": [
+      "dist/Дела.app",
+      "README.md",
+      "REPORT.md",
+      "metrics.json",
+      "src/",
+      "sounds/",
+      "assets/AppIcon.icns",
+      "scripts/",
+      "packaging/Info.plist"
+    ]
+  },
+  "runtime": {
+    "launch": {
+      "method": "open dist/Дела.app (LaunchServices); также прямой запуск Contents/MacOS/dela",
+      "final_launch_pid": 27527,
+      "final_launch_verified_at_utc": "2027-01-01T08:47:23Z",
+      "window_default_pt": "720x796 (контент 720x764)",
+      "window_min_pt": "420x560",
+      "crashes": 0
+    },
+    "rss_kb": {
+      "first_launch": 116720,
+      "final_launch": 116992,
+      "approx_mib": 114.2
+    },
+    "persistence_file": "~/Library/Application Support/local.borba.c/tasks.json",
+    "store_final": {
+      "projects": 3,
+      "tasks": 6,
+      "active": 4,
+      "done": 2,
+      "sound_enabled": true
+    },
+    "sounds": {
+      "files": 4,
+      "format": "PCM 44100 Hz mono 16-bit",
+      "durations_ms": [
+        170,
+        230,
+        185,
+        150
+      ],
+      "peaks_fraction": [
+        0.24,
+        0.25,
+        0.22,
+        0.2
+      ],
+      "nssound_volume": 0.55,
+      "embedded_in_binary": true
+    },
+    "processes_left_running": 0
+  },
+  "errors": {
+    "build_compile": {
+      "failed_cargo_runs": 2,
+      "details": "1-й прогон: 13 ошибок сигнатур objc2 (borrow/RefCell, NSClipView, ViewSizable, AllocAnyThread, unsafe для extern static и setTarget); 2-й прогон: 5 ошибок unsafe-обёрток NSControl::setTarget и NSWindow::setReleasedWhenClosed. Исправлено, далее 0 ошибок."
+    },
+    "test_failure_runs": 0,
+    "runtime": {
+      "crashes": 0,
+      "hangs": 0,
+      "notes": "Падений приложения не было. Координатные CGEvent-клики иногда не доходили из-за конкурирующего фокуса на общем рабочем столе (несколько приложений «Дела»); сценарии подтверждены AXPress и изолированным экземпляром. Оставшийся экземпляр нашего приложения, запущенный внешней проверкой (PID 24506), был остановлен перед финальной упаковкой."
+    },
+    "notes": [
+      "Во время параллельных внешних проверок в основном tasks.json появились чужие тестовые проекты; в конце scripts/seed_demo.py восстановил ровно 6 демо-задач (3 проекта, 4 активные, 2 выполненные).",
+      "В оконных скриншотах присутствует системный индикатор macOS «Общий доступ к окну» слева сверху — элемент ОС, не приложения.",
+      "Строки кастомного списка не опубликованы в AX; нативные контролы, меню и диалог проекта доступны.",
+      "Звук проверен по WAV-параметрам и гейтингу, вызов NSSound.play() в коде; инструментальная аудиозапись не выполнялась."
+    ]
+  }
+}

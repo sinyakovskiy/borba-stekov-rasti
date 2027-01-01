@@ -1,0 +1,6 @@
+.build/
+target/
+node_modules/
+src-tauri/target/
+.DS_Store
+*.log.tmp

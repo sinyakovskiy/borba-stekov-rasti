@@ -1,0 +1,23 @@
+[package]
+name = "dela"
+version = "1.0.0"
+edition = "2021"
+description = "Дела — лёгкий трекер задач для macOS на Rust + AppKit"
+
+[dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", features = ["NSData", "NSString", "NSArray", "NSDictionary", "NSObject", "NSBundle", "NSURL"] }
+objc2-app-kit = { version = "0.3", features = [
+  "NSApplication", "NSWindow", "NSView", "NSControl", "NSTextField", "NSButton", "NSButtonCell",
+  "NSSegmentedControl", "NSSegmentedCell", "NSScrollView", "NSClipView", "NSColor", "NSFont",
+  "NSBezierPath", "NSGraphicsContext", "NSStringDrawing", "NSAttributedString", "NSSound",
+  "NSMenu", "NSMenuItem", "NSAlert", "NSEvent", "NSImage", "NSTrackingArea", "NSResponder", "NSPasteboard"
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+panic = "abort"
